@@ -431,6 +431,82 @@ footer {
 .instagram-ios-button svg { flex-shrink: 0; }
 footer p { margin-top: 1.4rem; font-size: 0.92rem; }
 
+/* ===== Shared highlight page (/h/) ===== */
+/* Lists one or more highlights decoded from the link's fragment, each as a card. */
+.shared { max-width: calc(var(--reading) + 6rem); }
+.shared-intro { max-width: var(--reading); margin: 1rem auto 2rem; }
+.shared-intro .actions { margin-top: 1.2rem; }
+.shared-status { color: var(--accent); font-weight: 600; }
+/* .secondary-button sets display, which would otherwise beat the hidden attribute */
+.shared [hidden] { display: none; }
+
+.shared-list { list-style: none; padding: 0; margin: 0 0 3rem; }
+.shared-list > li { margin-bottom: 1.5rem; }
+
+.shared-quote {
+    margin: 0 0 1.4rem;
+    color: var(--ink);
+    font-style: normal;
+    font-size: 1.3rem;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.shared-source { display: flex; align-items: center; gap: 0.9rem; }
+.shared-cover {
+    flex-shrink: 0;
+    width: 52px;
+    max-height: 78px;
+    object-fit: cover;
+    border-radius: 4px;
+    box-shadow: var(--shadow-soft);
+}
+.shared-source-text { min-width: 0; }
+.shared-source-text p { margin: 0; overflow-wrap: anywhere; }
+.shared-kind {
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+}
+.shared-title cite { font-style: italic; font-weight: 600; }
+.shared-title a { color: inherit; text-decoration-color: var(--rule-strong); }
+.shared-title a:hover { color: var(--accent); }
+.shared-byline { color: var(--ink-soft); font-size: 0.98rem; }
+
+.shared-note { border-top: 1px solid var(--rule); margin-top: 1.3rem; padding-top: 1rem; }
+.shared-note-label {
+    margin: 0 0 0.3rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+}
+.shared-note-text { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+ul.shared-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    list-style: none;
+    padding: 0;
+    margin: 1.2rem 0 0;
+}
+.shared-tags li.shared-tag {
+    margin: 0;
+    padding: 0.18rem 0.7rem;
+    border: 1px solid var(--rule-strong);
+    border-radius: 999px;
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 800px) {
+    .shared-quote { font-size: 1.15rem; }
+}
+
 /* ===== Responsive ===== */
 @media (max-width: 800px) {
     header { position: static; backdrop-filter: none; -webkit-backdrop-filter: none; }

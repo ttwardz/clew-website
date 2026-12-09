@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>Shared highlight test links</title>
+    <link rel="stylesheet" type="text/css" href="/styles.css" />
+</head>
+
+<!-- Not linked from anywhere. Builds sample payloads the same way the app will (raw DEFLATE, then
+     base64url without padding) and lists links into /h/ for each. The payloads follow the field
+     names in the share format, version 1, so they double as fixtures for the app's decoder.
+     The clewID values are placeholders, not real hashes. -->
+
+<body>
+    <div class="container">
+        <div class="ios-card">
+            <h1>Shared highlight test links</h1>
+            <p>Each link opens <code>/h/</code> with a payload built on this page. Open the JSON under a link to see what it carries.</p>
+            <ol id="links"></ol>
+        </div>
+    </div>
+
+    <script>
+        "use strict";
+
+        const mobyDick = {
+            kind: "book",
+            title: "Moby-Dick",
+            year: 1851,
+            isbn13: "9780142437247",
+            edition: "Penguin Classics",
+            authors: [{ firstName: "Herman", lastName: "Melville", clewID: "clew:p:1:testmelvillehermanaaaa" }],
+            clewID: "clew:b:1:testmobydickaaaaaaaaaaa",
+            cover: { url: "https://covers.openlibrary.org/b/isbn/9780142437247-L.jpg" }
+        };
+
+        const tagPhilosophy = { name: "Philosophy", color: "0.64+0.29+0.20" };
+        const tagSea = { name: "The sea", color: "0.20+0.45+0.65" };
+
+        const samples = [
+            {
+                label: "One book highlight with a note and two tags",
+                payload: {
+                    clewShare: 1,
+                    type: "highlights",
+                    clewIDVersion: 1,
+                    sources: [mobyDick],
+                    tags: [tagPhilosophy, tagSea],
+                    highlights: [{
+                        text: "Call me Ishmael. Some years ago—never mind how long precisely—having little or no money in my purse, and nothing particular to interest me on shore, I thought I would sail about a little and see the watery part of the world.",
+                        note: "The most famous first line, and the rest of the sentence is even better.\nRead it aloud.",
+                        page: "1",
+                        source: 0,
+                        tags: [0, 1],
+                        clewID: "clew:h:1:testishmaelaaaaaaaaaaa"
+                    }]
+                }
+            },
+            {
+                label: "Four highlights across a book, a film and a podcast episode (two share the book)",
+                payload: {
+                    clewShare: 1,
+                    type: "highlights",
+                    clewIDVersion: 1,
+                    sources: [
+                        mobyDick,
+                        {
+                            kind: "movie",
+                            title: "The Wizard of Oz",
+                            year: 1939,
+                            releaseDate: "1939-08-25T00:00:00Z",
+                            tmdbID: 630,
+                            url: "https://www.themoviedb.org/movie/630",
+                            directors: [{ firstName: "Victor", lastName: "Fleming", clewID: "clew:p:1:testflemingvictoraaa" }],
+                            writers: [
+                                { firstName: "Noel", lastName: "Langley", clewID: "clew:p:1:testlangleynoelaaaaa" },
+                                { firstName: "Florence", lastName: "Ryerson", clewID: "clew:p:1:testryersonflorenceaa" }
+                            ],
+                            clewID: "clew:m:1:testwizardofozaaaaaaaa",
+                            cover: { url: "https://image.tmdb.org/t/p/w500/uCC3j4pV9eOZwzDUWp2ilbcTf1f.jpg" }
+                        },
+                        {
+                            kind: "podcastEpisode",
+                            title: "Why We Reread",
+                            season: 2,
+                            episodeNumber: 14,
+                            publishDate: "2026-03-02T08:00:00Z",
+                            guid: "test-guid-why-we-reread",
+                            show: {
+                                title: "Margins",
+                                feedURL: "https://example.com/margins/feed.xml",
+                                websiteURL: "https://example.com/margins/",
+                                itunesID: 1234567890,
+                                hosts: [{ firstName: "Ada", lastName: "Reyes", clewID: "clew:p:1:testreyesadaaaaaaaa" }],
+                                clewID: "clew:o:1:testmarginsaaaaaaaaaaa",
+                                // The episode has no cover of its own, so the page falls back to this one.
+                                // The show is made up, so Clew's App Store icon stands in for its artwork.
+                                cover: { url: "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/f8/6c/5a/f86c5ad4-8e02-b3d9-c359-87ed3392a069/AppIcon-0-0-1x_U007emarketing-0-5-85-220.jpeg/512x512bb.jpg" }
+                            },
+                            speakers: [
+                                { firstName: "Ada", lastName: "Reyes", clewID: "clew:p:1:testreyesadaaaaaaaa" },
+                                { firstName: "Sam", lastName: "Okafor", clewID: "clew:p:1:testokaforsamaaaaaaa" }
+                            ],
+                            clewID: "clew:q:1:testwhywerereadaaaaaa"
+                        }
+                    ],
+                    tags: [tagPhilosophy, tagSea, { name: "Home", color: "0.85+0.65+0.10" }],
+                    highlights: [
+                        {
+                            text: "It is not down on any map; true places never are.",
+                            page: "56",
+                            source: 0,
+                            tags: [1],
+                            clewID: "clew:h:1:testtrueplacesaaaaaaaa"
+                        },
+                        {
+                            text: "There's no place like home.",
+                            note: "Said three times, with the heels.",
+                            source: 1,
+                            tags: [2],
+                            clewID: "clew:h:1:testnoplacelikehomeaaa"
+                        },
+                        {
+                            text: "You don't reread a book to find out what happens. You reread it to find out what happened to you since the last time.",
+                            source: 2,
+                            tags: [0],
+                            clewID: "clew:h:1:testrereadaaaaaaaaaaaa"
+                        },
+                        {
+                            text: "I know not all that may be coming, but be it what it will, I'll go to it laughing.",
+                            page: "312",
+                            source: 0,
+                            tags: [],
+                            clewID: "clew:h:1:testlaughingaaaaaaaaaaa"
+                        }
+                    ]
+                }
+            },
+            {
+                label: "A web highlight with no cover",
+                payload: {
+                    clewShare: 1,
+                    type: "highlights",
+                    clewIDVersion: 1,
+                    sources: [{
+                        kind: "webSource",
+                        name: "On Keeping a Notebook, Again",
+                        url: "https://example.com/essays/keeping-a-notebook",
+                        publishedDate: "2025-11-19T00:00:00Z",
+                        host: { name: "Example Essays", url: "https://example.com" },
+                        authors: [{ firstName: "Jordan", lastName: "Hale", clewID: "clew:p:1:testhalejordanaaaaaa" }],
+                        clewID: "clew:w:1:testnotebookaaaaaaaaaa"
+                    }],
+                    tags: [],
+                    highlights: [{
+                        text: "A notebook is less a record of what happened than a record of what caught.",
+                        link: "https://example.com/essays/keeping-a-notebook#:~:text=A%20notebook%20is%20less",
+                        textFragment: "A notebook is less a record of what happened than a record of what caught.",
+                        source: 0,
+                        tags: [],
+                        clewID: "clew:h:1:testnotebookcaughtaaaa"
+                    }]
+                }
+            },
+            {
+                label: "A TV episode whose cover is only on its series",
+                payload: {
+                    clewShare: 1,
+                    type: "highlights",
+                    clewIDVersion: 1,
+                    sources: [{
+                        kind: "tvEpisode",
+                        title: "Episode 1",
+                        season: 1,
+                        episodeNumber: 1,
+                        releaseDate: "2020-04-26T00:00:00Z",
+                        tmdbID: 2161420,
+                        series: {
+                            title: "Normal People",
+                            firstAirYear: 2020,
+                            firstAirDate: "2020-04-26T00:00:00Z",
+                            tmdbID: 89905,
+                            network: "BBC Three",
+                            url: "https://www.themoviedb.org/tv/89905",
+                            directors: [
+                                { firstName: "Lenny", lastName: "Abrahamson", clewID: "clew:p:1:testabrahamsonlennyaa" },
+                                { firstName: "Hettie", lastName: "Macdonald", clewID: "clew:p:1:testmacdonaldhettieaa" }
+                            ],
+                            writers: [
+                                { firstName: "Sally", lastName: "Rooney", clewID: "clew:p:1:testrooneysallyaaaaa" },
+                                { firstName: "Alice", lastName: "Birch", clewID: "clew:p:1:testbirchaliceaaaaaa" }
+                            ],
+                            clewID: "clew:t:1:testnormalpeopleaaaaaa",
+                            cover: { url: "https://image.tmdb.org/t/p/w500/tbKSsFd4ImzUgbYolttkq4pmOPQ.jpg" }
+                        },
+                        directors: [{ firstName: "Lenny", lastName: "Abrahamson", clewID: "clew:p:1:testabrahamsonlennyaa" }],
+                        writers: [
+                            { firstName: "Sally", lastName: "Rooney", clewID: "clew:p:1:testrooneysallyaaaaa" },
+                            { firstName: "Alice", lastName: "Birch", clewID: "clew:p:1:testbirchaliceaaaaaa" }
+                        ],
+                        clewID: "clew:e:1:testnormalpeoples1e1aa"
+                    }],
+                    tags: [],
+                    highlights: [{
+                        // Placeholder line for testing, not dialogue from the episode.
+                        text: "Sample line: the episode has no artwork, so this should show the series poster.",
+                        source: 0,
+                        tags: [],
+                        clewID: "clew:h:1:testnormalpeoplelineaa"
+                    }]
+                }
+            },
+            {
+                label: "A highlight with no source",
+                payload: {
+                    clewShare: 1,
+                    type: "highlights",
+                    clewIDVersion: 1,
+                    sources: [],
+                    tags: [tagPhilosophy],
+                    highlights: [{
+                        text: "Overheard on the train: \"I don't need a plan, I need a better coat.\"",
+                        tags: [0],
+                        clewID: "clew:h:1:testbettercoataaaaaaaa"
+                    }]
+                }
+            },
+            {
+                label: "A broken fragment (valid start, cut off partway)",
+                broken: true
+            },
+            {
+                label: "clewShare: 2 (newer version, still shows the quote)",
+                payload: {
+                    clewShare: 2,
+                    type: "highlights",
+                    clewIDVersion: 2,
+                    sources: [mobyDick],
+                    tags: [tagSea],
+                    highlights: [{
+                        text: "There is a wisdom that is woe; but there is a woe that is madness.",
+                        page: "424",
+                        source: 0,
+                        tags: [0],
+                        somethingNew: { from: "a future version" },
+                        clewID: "clew:h:2:testwisdomwoeaaaaaaaaa"
+                    }]
+                }
+            }
+        ];
+
+        function base64url(bytes) {
+            let binary = "";
+            for (const byte of bytes) binary += String.fromCharCode(byte);
+            return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+        }
+
+        async function deflateRaw(text) {
+            const stream = new Blob([new TextEncoder().encode(text)]).stream()
+                .pipeThrough(new CompressionStream("deflate-raw"));
+            return new Uint8Array(await new Response(stream).arrayBuffer());
+        }
+
+        async function build() {
+            const list = document.getElementById("links");
+            for (const sample of samples) {
+                let payload;
+                let json = "";
+                if (sample.broken) {
+                    // A real payload with its second half cut off, the way a truncated paste would be.
+                    const whole = base64url(await deflateRaw(JSON.stringify(samples[0].payload)));
+                    payload = whole.slice(0, Math.floor(whole.length / 2));
+                } else {
+                    json = JSON.stringify(sample.payload);
+                    payload = base64url(await deflateRaw(json));
+                }
+
+                const item = document.createElement("li");
+                const link = document.createElement("a");
+                link.href = "/h/#" + payload;
+                link.textContent = sample.label;
+                item.appendChild(link);
+
+                const size = document.createElement("span");
+                size.textContent = " (" + payload.length + " characters)";
+                item.appendChild(size);
+
+                if (json) {
+                    const details = document.createElement("details");
+                    const summary = document.createElement("summary");
+                    summary.textContent = "JSON";
+                    const pre = document.createElement("pre");
+                    pre.textContent = JSON.stringify(sample.payload, null, 2);
+                    details.append(summary, pre);
+                    item.appendChild(details);
+                }
+                list.appendChild(item);
+            }
+
+            const extras = [
+                ["No fragment at all", "/h/"],
+                ["A fragment that isn't base64url", "/h/#not%20a%20payload!"]
+            ];
+            for (const [label, href] of extras) {
+                const item = document.createElement("li");
+                const link = document.createElement("a");
+                link.href = href;
+                link.textContent = label;
+                item.appendChild(link);
+                list.appendChild(item);
+            }
+        }
+
+        build().catch(error => {
+            document.getElementById("links").textContent = "Couldn't build the links: " + error;
+        });
+    </script>
+</body>
+
+</html>
